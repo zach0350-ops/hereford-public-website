@@ -1,0 +1,205 @@
+{
+  "events": [
+    {
+      "id": "event-0",
+      "date": "2026-12-05",
+      "title": "Manchester Holiday Tournament U11",
+      "category": "Tournament",
+      "location": "Pantherplex, Hampstead, MD",
+      "time": "",
+      "description": "Preseason tournament. Event completed December 2026.",
+      "status": "Completed"
+    },
+    {
+      "id": "event-1",
+      "date": "2026-12-06",
+      "title": "Manchester Holiday Tournament U15",
+      "category": "Tournament",
+      "location": "Pantherplex, Hampstead, MD",
+      "time": "",
+      "description": "Preseason tournament. Event completed December 2026.",
+      "status": "Completed"
+    },
+    {
+      "id": "event-2",
+      "date": "2026-12-06",
+      "title": "Fallston Takedown",
+      "category": "Tournament",
+      "location": "Fallston High School, Fallston, MD",
+      "time": "",
+      "description": "Novice takedown tournament. Event completed December 2026.",
+      "status": "Completed"
+    },
+    {
+      "id": "event-3",
+      "date": "2026-12-13",
+      "title": "MJWL Week 1 — Churchville",
+      "category": "MJWL",
+      "location": "C. Milton Wright High School, 1301 N Fountain Green Rd, Bel Air, MD",
+      "time": "10:30 AM",
+      "description": "Weigh-ins 9:30 AM. Teams: Hereford, Baltimore Wrestling Club, Urbana, Alliance, Churchville.",
+      "status": ""
+    },
+    {
+      "id": "event-4",
+      "date": "2026-12-20",
+      "title": "MJWL Week 2 — Hereford Home",
+      "category": "MJWL",
+      "location": "Hereford High School, 17301 York Rd, Parkton, MD",
+      "time": "10:00 AM",
+      "description": "Weigh-ins 9:00 AM. Teams: Hereford, Middletown, Milford Mill, Predators.",
+      "status": ""
+    },
+    {
+      "id": "event-5",
+      "date": "2027-01-03",
+      "title": "MJWL Week 3 — Outsiders",
+      "category": "MJWL",
+      "location": "Our Lady of Mount Carmel High School, 1704 Old Eastern Ave, Essex, MD",
+      "time": "10:00 AM",
+      "description": "Weigh-ins 9:00 AM. Teams: Hereford, Outsiders, Special Warfare, Beat the Streets.",
+      "status": ""
+    },
+    {
+      "id": "event-6",
+      "date": "2027-01-10",
+      "title": "MJWL Week 4 — ESP",
+      "category": "MJWL",
+      "location": "Sparrows Point High School, 7400 North Point Rd, Sparrows Point, MD",
+      "time": "10:00 AM",
+      "description": "Weigh-ins 9:00 AM. Teams: Hereford, ESP, Mt. St. Joe, Middle River, Lansdowne.",
+      "status": ""
+    },
+    {
+      "id": "event-7",
+      "date": "2027-01-16",
+      "title": "YCYWL Week 2 — South Western",
+      "category": "YCYWL",
+      "location": "South Western, venue to be confirmed",
+      "time": "",
+      "description": "Hereford, Fairfield, Northeastern, Red Land.",
+      "status": ""
+    },
+    {
+      "id": "event-8",
+      "date": "2027-01-17",
+      "title": "MJWL Week 5 — Alliance",
+      "category": "MJWL",
+      "location": "Linganore High School, 12013 Old Annapolis Rd, Frederick, MD",
+      "time": "10:30 AM",
+      "description": "Weigh-ins 8:00 AM; Hereford first bout 10:30 AM.",
+      "status": ""
+    },
+    {
+      "id": "event-9",
+      "date": "2027-01-24",
+      "title": "YCYWL Week 3 — Hereford Home",
+      "category": "YCYWL",
+      "location": "Hereford, venue to be confirmed",
+      "time": "",
+      "description": "Hereford, SAA, Spring Grove, West York.",
+      "status": ""
+    },
+    {
+      "id": "event-10",
+      "date": "2027-01-30",
+      "title": "YCYWL Week 4 — Red Lion",
+      "category": "YCYWL",
+      "location": "Red Lion, venue to be confirmed",
+      "time": "",
+      "description": "Hereford, Central York, New Oxford, TWC.",
+      "status": ""
+    },
+    {
+      "id": "event-11",
+      "date": "2027-01-31",
+      "title": "MJWL Lehigh Dual Meet Championship",
+      "category": "Postseason",
+      "location": "Northwest High School",
+      "time": "",
+      "description": "Qualification required.",
+      "status": ""
+    },
+    {
+      "id": "event-12",
+      "date": "2027-02-06",
+      "title": "MJWL Age/Weight Championship — 6U, 10U, 12U",
+      "category": "Postseason",
+      "location": "Sparrows Point High School",
+      "time": "",
+      "description": "Age/weight divisions.",
+      "status": ""
+    },
+    {
+      "id": "event-13",
+      "date": "2027-02-07",
+      "title": "YCYWL Week 5 — Eastern",
+      "category": "YCYWL",
+      "location": "Eastern, venue to be confirmed",
+      "time": "",
+      "description": "Hereford, Dallastown, SAA, Susquehannock.",
+      "status": ""
+    },
+    {
+      "id": "event-14",
+      "date": "2027-02-07",
+      "title": "MJWL Age/Weight Championship — 8U, 14U",
+      "category": "Postseason",
+      "location": "Sparrows Point High School",
+      "time": "",
+      "description": "Age/weight divisions.",
+      "status": ""
+    },
+    {
+      "id": "event-15",
+      "date": "2027-02-13",
+      "title": "YCYWL Divisionals",
+      "category": "Postseason",
+      "location": "York Suburban High School",
+      "time": "",
+      "description": "Date and venue tentative.",
+      "status": "Tentative"
+    },
+    {
+      "id": "event-16",
+      "date": "2027-02-21",
+      "title": "MJWL Navy/Lehigh Championship",
+      "category": "Postseason",
+      "location": "Randallstown Community Center",
+      "time": "",
+      "description": "Qualification and eligibility dependent.",
+      "status": ""
+    },
+    {
+      "id": "event-17",
+      "date": "2027-02-21",
+      "title": "YCYWL Championships",
+      "category": "Postseason",
+      "location": "Red Lion Area Senior High School",
+      "time": "",
+      "description": "Date and venue tentative.",
+      "status": "Tentative"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "dec-weekend-recap",
+      "date": "2026-12-09",
+      "title": "Hereford Bulls celebrate Fallston & Manchester tournament weekend",
+      "summary": "Our Bulls celebrated a strong December 5–6 weekend at Fallston Takedown and Manchester Holiday, with medals, trophies and plenty of hard work.",
+      "body": "The Hereford Bulls competed at the Fallston Takedown and Manchester Holiday tournaments December 5–6. At Fallston alone, 43 wrestlers competed. We celebrate every wrestler who stepped onto the mat, the medal and trophy finishes, and the coaches and families who supported them. Great work, Bulls!",
+      "image": "tournament-medals-dec2026.jpg",
+      "imageAlt": "Hereford youth wrestling team members with coaches celebrating their tournament medals in the wrestling room"
+    }
+  ],
+  "highlights": [
+    {
+      "id": "gunnar-woods-pins",
+      "date": "2026-12-09",
+      "title": "Gunnar Woods — five pins at Manchester",
+      "summary": "Five pins on Saturday at the Manchester Holiday Tournament — a standout total for the entire tournament weekend.",
+      "body": "Congratulations to Gunnar Woods on five pins Saturday at Manchester Holiday. Gunnar led Hereford in pins and earned special recognition for his standout performance across the Manchester tournament weekend.",
+      "image": ""
+    }
+  ]
+}
