@@ -1,0 +1,77 @@
+
+name: Connect Coaches Page to Supabase Photos
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-coach-photos.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update-coach-photos:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get website files
+        uses: actions/checkout@v4
+
+      - name: Update coach photo links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          from urllib.parse import quote
+
+          file = Path("coaches.html")
+          html = file.read_text(encoding="utf-8")
+
+          coaches = [
+              "Alex Usztics",
+              "Ashton Phillips",
+              "Chris Norman",
+              "Daniel Nott",
+              "Jason Woods",
+              "John Cline",
+              "Joshua Asper",
+              "Kate Davis",
+              "Nick Narango",
+              "Rado Tsanev",
+              "Tim Bell",
+              "Zach Brannan",
+          ]
+
+          base = (
+              "https://ceqelqrhugykwuydldwe.supabase.co"
+              "/functions/v1/public-coach-photo?name="
+          )
+
+          for name in coaches:
+              slug = name.lower().replace(" ", "-")
+              old = f"coach-photos/{slug}.jpg"
+              new = base + quote(name)
+
+              html = html.replace(old, new)
+
+          html = html.replace(
+              "Profiles and cropped photos are based on "
+              "the Coaches Portal screenshots.",
+              "Coach photos are linked to the Coaches Portal."
+          )
+
+          file.write_text(html, encoding="utf-8")
+          PY
+
+      - name: Save website changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add coaches.html
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Link coach photos to Supabase"
+            git push
+          fi
