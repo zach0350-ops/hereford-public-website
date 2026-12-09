@@ -1,7 +1,10 @@
-HEREFORD PUBLIC WEBSITE — STATIC V2
+HEREFORD REC WRESTLING — WEBSITE REVIEW PACKAGE
 
-Upload the files inside this ZIP as a NEW Cloudflare Worker static-assets deployment. index.html and hereford-logo.png must be at the root alongside style.css and the other HTML pages. Do not upload into the existing private wrestling Worker.
+All HTML pages share the same header, top Coaches Portal link, navigation buttons, and style.css. Upload the entire CONTENTS of this ZIP to the root of the public website repository; do not upload the ZIP itself as a webpage. Keep coach-photos/ and posters/ directories intact.
 
-Pages: index.html, schedule.html, coaches.html, highlights.html, about.html. Registration links externally to Stone Alley. Coaches Portal is intentionally disabled. No Supabase access, SQL, or email changes.
+Coaches Portal: https://coaches.herefordrecwrestling.com
+Website update contact: HerefordRecWrestling@gmail.com
 
-After previewing on workers.dev, connect herefordrecwrestling.com using the NEW public Worker Settings > Domains & Routes > Add custom domain.
+Pages: Home, Schedule, Our Leagues, Outside Tournaments, MSWA/MAWA, Open Tournaments, Coaches, Highlights, Practice Information, Wrestling Basics, About.
+
+NOT PUBLISHED. Review content, dates, coaching bios and permissions before deploying.
