@@ -1,1 +1,0 @@
-Draft review only. Original public site header, Coaches Portal top link, and shared navigation retained. Five educational posters embedded. Coach photos cropped from screenshots. No GitHub changes or live deployment performed.
