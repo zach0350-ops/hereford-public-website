@@ -199,7 +199,17 @@
       "title": "Gunnar Woods — five pins at Manchester",
       "summary": "Five pins on Saturday at the Manchester Holiday Tournament — a standout total for the entire tournament weekend.",
       "body": "Congratulations to Gunnar Woods on five pins Saturday at Manchester Holiday. Gunnar led Hereford in pins and earned special recognition for his standout performance across the Manchester tournament weekend.",
-      "image": ""
+      "image": "",
+      "videos": [
+        {
+          "src": "gunnar-pin-1.mp4",
+          "label": "Pin Highlight 1"
+        },
+        {
+          "src": "gunnar-pin-2.mp4",
+          "label": "Pin Highlight 2"
+        }
+      ]
     }
   ]
 }

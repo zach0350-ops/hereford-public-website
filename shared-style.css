@@ -4,3 +4,35 @@
 
 /* Completed tournaments remain in history but never appear in future-event feeds. */
 .event-status{display:inline-block;font-size:.75rem;font-weight:800;color:#794f13;background:#fff0d0;border-radius:99px;padding:3px 9px}.event-status.done{background:#e9eee9;color:#456145}.shared-thumb{width:100px;height:82px;object-fit:cover;border-radius:8px;flex:0 0 auto}.shared-feature img{display:block;width:100%;max-width:760px;max-height:520px;object-fit:contain;margin-top:16px}.shared-league-group{margin:26px 0}.shared-league-group h2{font-size:1.35rem}@media(max-width:480px){.shared-thumb{width:80px;height:73px}}
+
+.shared-feature-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.shared-feature-videos figure {
+  margin: 0;
+}
+
+.shared-feature-videos figcaption {
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: #601d36;
+}
+
+.shared-feature-videos video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 9px;
+}
+
+@media (max-width: 650px) {
+  .shared-feature-videos {
+    grid-template-columns: 1fr;
+  }
+}
