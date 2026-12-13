@@ -183,6 +183,21 @@
   ],
   "announcements": [
     {
+      "id": "red-lion-little-lions-2026",
+      "date": "2026-12-13",
+      "title": "Hereford Bulls at the Red Lion Little Lions Tournament",
+      "summary": "Four Hereford wrestlers competed in Red Lion, Pennsylvania, bringing home two first-place finishes and two fourth-place finishes.",
+      "body": "The Hereford Bulls took the mat at the Little Lions Open & Novice Tournament in Red Lion, Pennsylvania, on Saturday, December 12. Congratulations to all four wrestlers who represented Hereford, and thank you to the families who cheered them on.",
+      "placements": [
+        "James Bunyan — 1st place",
+        "Presley McColgan — 1st place",
+        "Landon Chadsey — 4th place",
+        "Michael Holston — 4th place"
+      ],
+      "image": "red-lion-2026-james-bunyan.webp",
+      "imageAlt": "James Bunyan holding his medal at the Red Lion Little Lions wrestling tournament"
+    },
+    {
       "id": "dec-weekend-recap",
       "date": "2026-12-09",
       "title": "Hereford Bulls celebrate Fallston & Manchester tournament weekend",

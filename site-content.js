@@ -24,7 +24,14 @@ function highlightVideos(videos) {
     </figure>`).join('')}
   </div>`;
 }
-function highlights(){for(const [id,list,kind] of [['shared-announcements-all',DATA.announcements,'Announcement'],['shared-highlights-all',DATA.highlights,'Wrestler spotlight']]){const node=document.getElementById(id);if(!node)continue;node.innerHTML=list.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<article id="${esc(p.id)}" class="card shared-feature"><span class="kicker">${esc(day(p.date))} · ${kind}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.imageAlt||p.title)}">`:''}${highlightVideos(p.videos)}</article>`).join('')}}
+function announcementPlacements(placements) {
+  if (!placements?.length) return '';
+  return `<h4>Hereford placements</h4><ul>${placements.map(placement => `<li>${esc(placement)}</li>`).join('')}</ul>`;
+}
+function highlights(){for(const [id,list,kind] of [['shared-announcements-all',DATA.announcements,'Announcement'],['shared-highlights-all',DATA.highlights,'Wrestler spotlight']]){const node=document.getElementById(id);if(!node)continue;node.innerHTML=list.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<article id="${esc(p.id)}" class="card shared-feature"><span class="kicker">${esc(day(p.date))} · ${kind}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${announcementPlacements(p.placements)}${p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.imageAlt||p.title)}">`:''}${highlightVideos(p.videos)}</article>`).join('')}
+ const target=document.getElementById(location.hash.slice(1));
+ if(target?.matches('.shared-feature')) target.scrollIntoView();
+}
 async function fetchPublishedCalendar(){
  try {
   const response=await fetch('https://ceqelqrhugykwuydldwe.supabase.co/rest/v1/rpc/hereford_public_calendar',{
