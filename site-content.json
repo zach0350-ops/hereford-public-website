@@ -183,6 +183,22 @@
   ],
   "announcements": [
     {
+      "id": "mjwl-week-2-2026",
+      "date": "2026-12-20",
+      "title": "Bulls sweep all three duals at home!",
+      "summary": "15 pins and three wins at Hereford High School put our MJWL team at 6–1.",
+      "body": "Our Bulls went 3–0 at Hereford High School today and improved to 6–1 on the MJWL season. We beat Middletown 57–33, Milford Mill 55–36 and the Predators 68–24.\n\nOur wrestlers earned 15 pins, including seven in the final dual. One of the best sights of the day was the line of Bulls along the edge of the mat cheering on their teammates. We’re proud of everyone who stepped on the mat, from the starting lineup to the exhibition bouts.\n\nThank you to the families who came early to set up mats and tables, worked concessions and cheered from the stands. Go Bulls!",
+      "image": "mjwl-week2-matside.webp",
+      "imageAlt": "Hereford wrestlers watching a teammate compete at home",
+      "additionalPhotos": [
+        {
+          "image": "mjwl-week2-huddle.webp",
+          "alt": "The Bulls gather around their coach beside the mat"
+        }
+      ],
+      "teamLink": "leagues.html#mjwl"
+    },
+    {
       "id": "red-lion-little-lions-2026",
       "date": "2026-12-13",
       "title": "Hereford Bulls at the Red Lion Little Lions Tournament",
