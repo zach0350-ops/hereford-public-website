@@ -183,6 +183,25 @@
   ],
   "announcements": [
     {
+      "id": "mswa-west-2026",
+      "date": "2026-12-27",
+      "title": "MSWA West Region Qualifier",
+      "summary": "All five Bulls finished in the top four, bringing home one gold and three silver medals!",
+      "body": "Five of our Bulls hit the mats today at the MSWA West Region Qualifier, taking the first step toward the Maryland State Championships. All five finished in the top four, bringing home one gold and three silver medals!\n\n🏆 Results\n\n🥇 Rhett Holzer – 1st Place (12U, 135–160 lbs)\n\n🥈 Mason Narango – 2nd Place (12U, 78 lbs)\n\n🥈 Gunnar Woods – 2nd Place (12U, 63–67 lbs)\n\n🥈 Wyatt Woods – 2nd Place (MS, 110 lbs)\n\n🏅 Cohen Brannan – 4th Place (10U, 63 lbs)\n\nOur wrestlers combined for seven wins, including four pins, a technical fall and a major decision. Rhett went undefeated with two pins to take home the gold!\n\nWe're proud of all five wrestlers for challenging themselves and continuing to grow. Thank you to our coaches and families for spending part of their holiday break supporting our wrestlers!\n\nThe road to States continues! Go Bulls! 🤘",
+      "image": "mswa-west-corner.jpg",
+      "imageAlt": "Hereford coaches with a wrestler beside Mat 3",
+      "additionalPhotos": [
+        {
+          "image": "mswa-west-mat.jpg",
+          "alt": "Wrestlers competing on Mat 3 at the West Region Qualifier"
+        },
+        {
+          "image": "mswa-west-action.jpg",
+          "alt": "The referee checks for a fall during a West Region match"
+        }
+      ]
+    },
+    {
       "id": "mjwl-week-2-2026",
       "date": "2026-12-20",
       "title": "Bulls sweep all three duals at home!",
@@ -224,6 +243,19 @@
     }
   ],
   "highlights": [
+    {
+      "id": "mason-narango-18-second-pin",
+      "date": "2026-12-27",
+      "title": "🎥 Highlight of the Day",
+      "summary": "Mason Narango • Two gator rolls. One pin. Just 18 seconds!",
+      "body": "🐊 Two gator rolls. One pin. Just 18 seconds!\n\nCheck out Mason Narango putting his practice into action at today's MSWA West Region Qualifier, securing a lightning-fast pin on his way to a second-place finish!\n\nWay to go, Mason! 🐂🔥",
+      "videos": [
+        {
+          "src": "mason-narango-18-second-pin.mp4",
+          "label": "Mason Narango • 18-second pin"
+        }
+      ]
+    },
     {
       "id": "gunnar-woods-pins",
       "date": "2026-12-09",
