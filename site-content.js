@@ -67,10 +67,50 @@ function setupViews(viewer){
  document.querySelectorAll('article.shared-feature > p:first-of-type').forEach(el=>observer.observe(el));
  document.addEventListener('visibilitychange',()=>visible.forEach(update));
 }
+function shareButton(p){
+ return `<button type="button" class="post-share" data-id="${esc(p.id)}" data-title="${esc(p.title)}" aria-label="Share ${esc(p.title)}">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+ Share</button><small class="share-feedback" role="status"></small>`;
+}
+function setupSharing(){
+ for(const button of document.querySelectorAll('.post-share')){
+   const feedback=button.nextElementSibling;
+   const url='https://herefordrecwrestling.com/highlights.html#'+encodeURIComponent(button.dataset.id);
+   const payload={title:button.dataset.title+' | Hereford Rec Wrestling',url};
+   let reset;
+   button.onclick=async()=>{
+     clearTimeout(reset);
+     feedback.textContent='';
+     try {
+       if(navigator.share && (!navigator.canShare || navigator.canShare(payload))){
+         await navigator.share(payload);
+         return;
+       }
+     } catch(error){
+       if(error.name==='AbortError')return;
+     }
+     try {
+       await navigator.clipboard.writeText(url);
+       feedback.textContent='Link copied!';
+       reset=setTimeout(()=>{feedback.textContent='';},3200);
+     } catch {
+       const input=document.createElement('input');
+       input.readOnly=true;
+       input.value=url;
+       input.setAttribute('aria-label','Link to '+button.dataset.title);
+       input.onclick=()=>input.select();
+       feedback.textContent='Select and copy the link below.';
+       feedback.append(input);
+       input.focus();
+       input.select();
+     }
+   };
+ }
+}
 function likeButton(p,preview=false) {
  return `<div class="post-actions"><button type="button" class="post-like" data-post="${esc(p.id)}" aria-pressed="false" aria-label="Like ${esc(p.title)}">
  <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.5C-2 6.5 6 0 12 6c6-6 14 0.5 8.4 6.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
- <span>Like</span><b></b></button><small role="status"></small>${viewLabel("post:"+p.id)}${preview&&p.videos?.length===1?viewLabel("video:"+p.videos[0].src):""}</div>`;
+ <span>Like</span><b></b></button><small role="status"></small>${shareButton(p)}${viewLabel("post:"+p.id)}${preview&&p.videos?.length===1?viewLabel("video:"+p.videos[0].src):""}</div>`;
 }
 function setupLikes(){
  const buttons=[...document.querySelectorAll('.post-like')];
@@ -168,5 +208,5 @@ async function fetchPublishedCalendar(){
   })):null;
  } catch {return null;}
 }
-async function init(){try{const [r,events]=await Promise.all([fetch('site-content.json',{cache:'no-cache'}),fetchPublishedCalendar()]);if(!r.ok)throw Error('HTTP '+r.status);DATA=await r.json();DATA.events=events??[];home();schedule();leagueSections();highlights();setupLikes();if(events===null){for(const id of ['shared-upcoming','shared-calendar','shared-league-schedules']){const el=document.getElementById(id);if(el)el.textContent='The live season calendar is temporarily unavailable.';}}}catch(e){console.error('Unable to load shared website content:',e);for(const id of ['shared-upcoming','shared-announcements','shared-highlights','shared-calendar','shared-announcements-all','shared-highlights-all','shared-league-schedules']){const el=document.getElementById(id);if(el)el.textContent='Current information is temporarily unavailable. Please check back soon.';}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+async function init(){try{const [r,events]=await Promise.all([fetch('site-content.json',{cache:'no-cache'}),fetchPublishedCalendar()]);if(!r.ok)throw Error('HTTP '+r.status);DATA=await r.json();DATA.events=events??[];home();schedule();leagueSections();highlights();setupSharing();setupLikes();if(events===null){for(const id of ['shared-upcoming','shared-calendar','shared-league-schedules']){const el=document.getElementById(id);if(el)el.textContent='The live season calendar is temporarily unavailable.';}}}catch(e){console.error('Unable to load shared website content:',e);for(const id of ['shared-upcoming','shared-announcements','shared-highlights','shared-calendar','shared-announcements-all','shared-highlights-all','shared-league-schedules']){const el=document.getElementById(id);if(el)el.textContent='Current information is temporarily unavailable. Please check back soon.';}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
