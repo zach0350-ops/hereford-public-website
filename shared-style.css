@@ -50,3 +50,7 @@
 .post-like:disabled{opacity:.65;cursor:progress}
 .post-like b{font-variant-numeric:tabular-nums}
 .post-actions small{color:#771b38}
+
+.site-views:not([hidden]){display:inline-flex;align-items:center;gap:5px;color:#65535c;font:600 14px/1.5 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shared-feature-videos figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.post-actions small:empty{display:none}
