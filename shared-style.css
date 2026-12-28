@@ -58,3 +58,36 @@
 .share-feedback:not(:empty){order:1;flex:1 0 100%;min-width:0;font-weight:600}
 .share-feedback input{display:block;width:100%;margin-top:5px;font:400 16px system-ui;padding:9px;border:1px solid #d9bfc9;border-radius:8px}
 .shared-feature:target{scroll-margin-top:12px}
+
+.post-share b{font-variant-numeric:tabular-nums}
+.section-share,.share-heading,.series-row,.guide-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.section-share{min-width:0;max-width:100%}
+.section-share small:empty{display:none}
+.share-heading,.series-row{justify-content:space-between}
+.share-heading>:is(h2,h3),.series-row>a{flex:1 1 180px;min-width:0;margin:0}
+.league-head>div{min-width:0;flex:1}
+.league-head .share-heading{margin:6px 0}
+.league-panel,.tournament-map{scroll-margin-top:12px}
+.series-row{border-top:1px solid #eadfe3;padding:10px 0}
+.series-row>a,.guide-links a,.guide-page main :is(p,td) a:not(.btn){color:#601d36;font-weight:650}
+.series-row>a{display:flex;align-items:center;min-height:44px}
+.tournament-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tournament-options .card>p{margin-bottom:16px}
+.guide-links{margin:0 0 18px}
+.guide-links a{background:white;border:1px solid #e8dce0;text-decoration:none;border-radius:10px;padding:11px 14px}
+.guide-links a:hover,.series-row>a:hover{text-decoration:underline}
+.guide-page main{line-height:1.55;overflow-wrap:anywhere}
+.guide-page main .notice{background:#fff3da;border-left:4px solid #d4a94e;border-radius:9px;padding:16px;margin:18px 0}
+.guide-page main section.card{margin-bottom:18px}
+.guide-page .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.guide-page .cards article{border:1px solid #e8dce0;border-radius:12px;padding:16px;min-width:0}
+.guide-page .cards article p+p{margin-top:12px}
+.guide-page .cards .btn{padding:12px;white-space:normal}
+.guide-page .tournament-map{border-top:5px solid var(--c)}
+.tournament-map .map{height:clamp(320px,55vh,480px);background:#faf8f5;margin:14px 0;isolation:isolate;overflow-wrap:normal}
+.tournament-map .tag{font:12px system-ui;padding:4px;white-space:nowrap}
+.tournament-map .scroll{overflow-x:auto}
+.tournament-map table{width:100%;border-collapse:collapse;min-width:480px}
+.tournament-map td,.tournament-map th{text-align:left;padding:10px;border-bottom:1px solid #e8dce0}
+.tournament-map .share-heading{margin-bottom:12px}
+@media(max-width:760px){.tournament-options{grid-template-columns:1fr}.guide-page main .card{padding:15px}.guide-page .series-card{min-width:0;padding:14px}.league-head .section-share{flex-basis:100%}}

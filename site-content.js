@@ -68,14 +68,54 @@ function setupViews(viewer){
  document.addEventListener('visibilitychange',()=>visible.forEach(update));
 }
 function shareButton(p){
- return `<button type="button" class="post-share" data-id="${esc(p.id)}" data-title="${esc(p.title)}" aria-label="Share ${esc(p.title)}">
+ return `<button type="button" class="post-share" ${p.id?'data-id="'+esc(p.id)+'"':''} data-title="${esc(p.title)}" aria-label="Share ${esc(p.title)}">
  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
- Share</button><small class="share-feedback" role="status"></small>`;
+ Share${p.id?'<b title="Shares and link copies"></b>':''}</button><small class="share-feedback" role="status"></small>`;
+}
+function setupShareCounts(){
+ const buttons=[...document.querySelectorAll('.post-share[data-id]')];
+ const ids=[...new Set(buttons.map(b=>b.dataset.id))];
+ async function update(posts,record_share=false){
+   try {
+     const r=await fetch('https://ceqelqrhugykwuydldwe.supabase.co/rest/v1/rpc/hereford_site_shares',{
+       method:'POST',headers:{apikey:"sb_publishable_MMsZ7JCChiarkfO6G2Tj7w_sGl3QIUz",'Content-Type':'application/json'},
+       body:JSON.stringify({posts,record_share}),keepalive:record_share,signal:AbortSignal.timeout(30000)
+     });
+     if(!r.ok)return;
+     for(const {post_id,total} of await r.json()){
+       for(const b of buttons){
+         if(b.dataset.id!==post_id)continue;
+         const count=b.querySelector('b');
+         if(Number(count.dataset.total||0)>total)continue;
+         count.dataset.total=String(total);
+         count.textContent=total.toLocaleString();
+         b.setAttribute('aria-label','Share '+b.dataset.title+', '+total+' '+(total===1?'share':'shares'));
+       }
+     }
+   } catch { /* Sharing still works if totals are unavailable. */ }
+ }
+ function refresh(){for(let i=0;i<ids.length;i+=50)update(ids.slice(i,i+50));}
+ if(ids.length){
+   refresh();
+   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ }
+ return button=>{if(button.dataset.id)update([button.dataset.id],true);};
+}
+function setupSectionShares(){
+ for(const slot of document.querySelectorAll('[data-share-path]')){
+   slot.innerHTML=shareButton({title:slot.dataset.shareTitle});
+   slot.querySelector('button').dataset.path=slot.dataset.sharePath;
+ }
+ setupSharing();
+ const target=document.getElementById(location.hash.slice(1));
+ if(target?.matches('.tournament-map,.league-panel'))target.scrollIntoView();
 }
 function setupSharing(){
+ const record=setupShareCounts();
  for(const button of document.querySelectorAll('.post-share')){
    const feedback=button.nextElementSibling;
-   const url='https://herefordrecwrestling.com/highlights.html#'+encodeURIComponent(button.dataset.id);
+   const url='https://herefordrecwrestling.com/'+(button.dataset.path||'highlights.html#'+encodeURIComponent(button.dataset.id));
    const payload={title:button.dataset.title+' | Hereford Rec Wrestling',url};
    let reset;
    button.onclick=async()=>{
@@ -84,6 +124,7 @@ function setupSharing(){
      try {
        if(navigator.share && (!navigator.canShare || navigator.canShare(payload))){
          await navigator.share(payload);
+         record(button);
          return;
        }
      } catch(error){
@@ -91,6 +132,7 @@ function setupSharing(){
      }
      try {
        await navigator.clipboard.writeText(url);
+       record(button);
        feedback.textContent='Link copied!';
        reset=setTimeout(()=>{feedback.textContent='';},3200);
      } catch {
@@ -99,6 +141,9 @@ function setupSharing(){
        input.value=url;
        input.setAttribute('aria-label','Link to '+button.dataset.title);
        input.onclick=()=>input.select();
+       input.oncopy=e=>{
+         if(e.isTrusted && input.selectionStart===0 && input.selectionEnd===url.length)record(button);
+       };
        feedback.textContent='Select and copy the link below.';
        feedback.append(input);
        input.focus();
@@ -208,5 +253,7 @@ async function fetchPublishedCalendar(){
   })):null;
  } catch {return null;}
 }
-async function init(){try{const [r,events]=await Promise.all([fetch('site-content.json',{cache:'no-cache'}),fetchPublishedCalendar()]);if(!r.ok)throw Error('HTTP '+r.status);DATA=await r.json();DATA.events=events??[];home();schedule();leagueSections();highlights();setupSharing();setupLikes();if(events===null){for(const id of ['shared-upcoming','shared-calendar','shared-league-schedules']){const el=document.getElementById(id);if(el)el.textContent='The live season calendar is temporarily unavailable.';}}}catch(e){console.error('Unable to load shared website content:',e);for(const id of ['shared-upcoming','shared-announcements','shared-highlights','shared-calendar','shared-announcements-all','shared-highlights-all','shared-league-schedules']){const el=document.getElementById(id);if(el)el.textContent='Current information is temporarily unavailable. Please check back soon.';}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+async function init(){
+ if(document.querySelector('[data-share-path]')){setupSectionShares();return;}
+ try{const [r,events]=await Promise.all([fetch('site-content.json',{cache:'no-cache'}),fetchPublishedCalendar()]);if(!r.ok)throw Error('HTTP '+r.status);DATA=await r.json();DATA.events=events??[];home();schedule();leagueSections();highlights();setupSharing();setupLikes();if(events===null){for(const id of ['shared-upcoming','shared-calendar','shared-league-schedules']){const el=document.getElementById(id);if(el)el.textContent='The live season calendar is temporarily unavailable.';}}}catch(e){console.error('Unable to load shared website content:',e);for(const id of ['shared-upcoming','shared-announcements','shared-highlights','shared-calendar','shared-announcements-all','shared-highlights-all','shared-league-schedules']){const el=document.getElementById(id);if(el)el.textContent='Current information is temporarily unavailable. Please check back soon.';}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
