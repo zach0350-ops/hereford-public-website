@@ -36,3 +36,17 @@
     grid-template-columns: 1fr;
   }
 }
+
+.post-preview{background:white;border:1px solid #e8dce0;border-radius:12px;min-width:0}
+.post-preview .shared-event-card{border:0;border-radius:12px 12px 0 0}
+.post-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:16px}
+.post-preview .post-actions{margin:0;padding:0 14px 12px}
+.post-like{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 15px;border:1px solid #d9bfc9;border-radius:24px;background:white;color:#601d36;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.post-like svg{fill:none}
+.post-like:hover{background:#fff4f7}
+.post-like[aria-pressed=true]{background:#601d36;color:white;border-color:#601d36}
+.post-like[aria-pressed=true] svg{fill:#ffcf66;color:#ffcf66}
+.post-like:focus-visible{outline:3px solid #986300;outline-offset:3px}
+.post-like:disabled{opacity:.65;cursor:progress}
+.post-like b{font-variant-numeric:tabular-nums}
+.post-actions small{color:#771b38}
